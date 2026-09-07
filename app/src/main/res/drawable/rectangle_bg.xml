@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle"
+    android:background="@drawable/starrysky">
+
+
+    <!-- Цвет заливки прямоугольника -->
+    <solid android:color="#79553D" />
+
+
+    <!-- Скругление углов (если нужно) -->
+    <corners android:radius="16dp" />
+
+    <!-- Цвет и толщина рамки (если нужна) -->
+    <stroke
+        android:width="2dp"
+        android:color="#FF000000" />
+
+</shape>
