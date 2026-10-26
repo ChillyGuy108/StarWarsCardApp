@@ -3,6 +3,7 @@ package com.example.starwarsrandomcharacter
 import com.squareup.moshi.Json
 
 data class Character(
+
     val name: String,
 
     val height: String?,
@@ -13,4 +14,5 @@ data class Character(
     val birthYear: String?,
 
     val gender: String?,
+
 )

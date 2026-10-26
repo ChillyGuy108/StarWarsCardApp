@@ -43,9 +43,10 @@ class MainActivity : ComponentActivity() {
                 viewModel.uiState.collect { state ->
                     when (state) {
                         is CharacterUiState.Success -> {
-                            val character = state.character
+                            val (id,character) = state.character
                             val intent = Intent(this@MainActivity,
                                 CharacterActivity::class.java).apply {
+                                putExtra("id", id)
                                 putExtra("name", character.name)
                                 putExtra("height", character.height)
                                 putExtra("mass", character.mass)

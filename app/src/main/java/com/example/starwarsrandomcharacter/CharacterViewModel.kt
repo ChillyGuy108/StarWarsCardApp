@@ -45,6 +45,6 @@ class CharacterViewModelFactory(
 sealed class CharacterUiState {
     object Idle : CharacterUiState()
     object Loading : CharacterUiState()
-    data class Success(val character: Character) : CharacterUiState()
+    data class Success(val character: Pair<Int,Character>) : CharacterUiState()
     data class Error(val message: String) : CharacterUiState()
 }
