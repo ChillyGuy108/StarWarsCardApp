@@ -18,6 +18,7 @@ import android.view.View
 
 import android.content.ContentValues
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Environment
@@ -44,6 +45,8 @@ class CharacterActivity : ComponentActivity() {
     private lateinit var downloadButton: ImageButton
 
     private lateinit var cardRoot: View
+
+    private lateinit var menuButton: ImageButton
 
 
 
@@ -93,9 +96,24 @@ class CharacterActivity : ComponentActivity() {
         intent.getStringExtra("gender")?.takeIf { it != "unknown" }?.let { gender.text = it }
         downloadButton.setOnClickListener { onDownloadClick() }
 
+        menuButton=findViewById(R.id.imageButton3)
+        menuButton.setOnClickListener {
+            val intent = Intent(this@CharacterActivity,
+                MainActivity::class.java).apply {
+            }
+            startActivity(intent)
+        }
+
 
 
     }
+
+    override fun onResume() {
+        super.onResume()
+        val tvCoins = findViewById<TextView>(R.id.textView4)
+        tvCoins.text = CoinManager.getCoins(this).toString()
+    }
+
 
     fun View.toBitmap(): Bitmap {
         if (width == 0 || height == 0) {

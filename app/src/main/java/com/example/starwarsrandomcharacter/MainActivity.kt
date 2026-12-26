@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.util.Log
 import android.util.Log.e
 import android.widget.ImageButton
+import android.widget.TextView
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -28,12 +29,29 @@ class MainActivity : ComponentActivity() {
     private val viewModel: CharacterViewModel by viewModels {
         CharacterViewModelFactory(Repository(Swapi.service))
     }
+
+    override fun onResume() {
+        super.onResume()
+        val tvCoins = findViewById<TextView>(R.id.textView4)
+        tvCoins.text = CoinManager.getCoins(this).toString()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.menu)
         button=findViewById<ImageButton>(R.id.imageButton2)
         button.setOnClickListener {
-            viewModel.loadRandomCharacter()
+            if (CoinManager.getCoins(this) >= 20) {
+                viewModel.loadRandomCharacter()
+                CoinManager.spendCoins(this, 20)
+            }
+            else{
+                val intent = Intent(this@MainActivity,
+                    ClickerActivity::class.java).apply {
+                }
+                startActivity(intent)
+            }
+
         }
 
 

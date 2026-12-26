@@ -32,6 +32,7 @@
             android:name=".CharacterActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ClickerActivity" />
     </application>
 
 </manifest>
